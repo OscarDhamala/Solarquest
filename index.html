@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="https://c.animaapp.com/m8n775ofehVyGB/img/group.png" type="image/png" />
+    <title>SolarQuest</title>
+  </head>
+  
+  <body>
+
+          <div class="chat-icon" onclick="toggleChat()">💬</div>
+      <div class="chat-container" id="chat-container">
+          <div class="chat-box" id="chat-box"></div>
+          <div class="input-area">
+              <input type="text" id="user-input" placeholder="Type a message...">
+              <button onclick="sendMessage()">Send</button>
+          </div>
+      </div>
+
+        <script>
+          function toggleChat() {
+              let chatContainer = document.getElementById("chat-container");
+              let chatBox = document.getElementById("chat-box");
+
+              if (chatContainer.style.display === "none" || chatContainer.style.display === "") {
+                  chatContainer.style.display = "block";
+
+                  // Show the welcome message from the bot
+                  let welcomeMessage = document.createElement("div");
+                  welcomeMessage.classList.add("message", "bot");
+                  welcomeMessage.textContent = "Hello, I am your SolarQuest Assistant";
+                  chatBox.appendChild(welcomeMessage);
+                  chatBox.scrollTop = chatBox.scrollHeight;
+              } else {
+                  chatContainer.style.display = "none";
+              }
+          }
+
+          function sendMessage() {
+              let userInput = document.getElementById("user-input").value;
+              if (userInput.trim() === "") return;
+
+              let chatBox = document.getElementById("chat-box");
+
+              let userMessage = document.createElement("div");
+              userMessage.classList.add("message", "user");
+              userMessage.textContent = userInput;
+              chatBox.appendChild(userMessage);
+
+              document.getElementById("user-input").value = "";
+              chatBox.scrollTop = chatBox.scrollHeight;
+
+              setTimeout(() => {
+                  let botMessage = document.createElement("div");
+                  botMessage.classList.add("message", "bot");
+                  botMessage.textContent = getBotResponse(userInput);
+                  chatBox.appendChild(botMessage);
+                  chatBox.scrollTop = chatBox.scrollHeight;
+              }, 1000);
+          }
+
+          function getBotResponse(input) {
+              let responses = {
+                  "hello": "Welcome to SolarQuest. How can I assist you today? \nPhone, \nEmail, Time, Address",
+                  "phone": "Phone : +977-905 121 8127",
+                  "email": "Email: contact@solarquest.com",
+                  "time": "Time: Mon - Sat: 10am - 4pm",
+                  "address": "Address: IIMS College, Dhobidhara, Kathmandu",
+                  "bye": "Goodbye! Have a wonderful day! 😊"
+              };
+
+              input = input.toLowerCase();
+              for (let key in responses) {
+                  if (input.includes(key)) {
+                      return responses[key];
+                  }
+              }
+              return "Sorry, I don't understand that. Can you try asking something else?";
+          }
+      </script>
+    
+    <div class="homepage" id="homepage">
+      <div class="div">
+        <div class="overlap">
+          <div class="hero-section">
+            <div class="frame">
+              <div class="group">
+                <div class="text-wrapper">Home</div>
+                <div class="frame-2">
+                <a href="#marketplace"><div class="text-wrapper-2">Marketplace</div></a>
+                </div>
+                <a href="#contact"><div class="text-wrapper-3">Contact Us</div></a>
+                <a href="carbontracker.html"><div class="text-wrapper-4">Carbon Calculator</div></a>
+                <div class="frame-3">
+                <a href="quiz.html"><div class="text-wrapper-2">SolarQuest Quiz</div></a>
+                </div>
+              </div>
+              <a href="signup.html">
+              <div class="div-wrapper"><div class="text-wrapper-2">Create an account</div></div></a>
+              <a href="login.html"><div class="frame-4"><div class="text-wrapper-5">Login</div></div></a>
+              <div class="element-wrapper"><div class="element"></div></div>
+            </div>
+            <p class="discover-the">Discover the Advantages of Eco-Friendly Solar panel with Our&nbsp;&nbsp;Agency.</p>
+            <div class="frame-5">
+              <div class="frame-wrapper">
+                <div class="frame-6">
+                  <div class="text-wrapper-6">For Sale</div>
+                  <img class="img" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/caretdown-2.svg" />
+                </div>
+              </div>
+              <p class="p"></p>
+              <input type="text" id="location" placeholder="Enter an address, city, neighborhood, or ZIP code:" style=" border: none; background: none; outline: none; position: relative; right: -138px; height: 63px;">
+
+                            
+              <div class="magnifying-glass-wrapper">
+                <img class="magnifying-glass" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/magnifyingglass.svg" />
+              </div>
+            </div>
+            <div class="text-wrapper-7">Live Green, Live Clean.</div>
+          </div>
+          <a href="index.html">
+          <div class="text-wrapper-8">SolarQuest</div></a>
+        </div>
+        <div class="who-we-are-section">
+          <div class="group-wrapper">
+            <div class="group-2">
+              <p class="text-wrapper-9">Discover Sustainable Living with SolarQuest.</p>
+              <p class="text-wrapper-10">
+                SolarQuest is a solar leasing and renting agency specialising in eco-friendly homes solar panel. We
+                offer a range of eco-friendly panels, including energy-efficient homes, solar panel built with
+                eco-friendly materials, and homes equipped with sustainable power supply.
+              </p>
+              <div class="frame-7">
+              <a href="signup.html"><div class="text-wrapper-11">Create Account</div></a>
+                <img class="arrow-right" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/arrowright.svg" />
+              </div>
+              <div class="frame-8">
+                <img class="line" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/line-10.svg" />
+                <div class="text-wrapper-12">WHO WE ARE</div>
+              </div>
+            </div>
+          </div>
+          <div class="line-wrapper">
+            <img class="line-2" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/line-8-1.svg" />
+          </div>
+        </div>
+        <div class="overlap-group">
+          <div class="our-mission-section" id="our-mission">
+            <div class="img-wrapper">
+              <img class="line-3" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/line-8-2.svg" />
+            </div>
+            <div class="frame-9">
+              <div class="group-3">
+                <p class="text-wrapper-9">Building a Better Future with Eco-Friendly Solar Panels.</p>
+                <p class="text-wrapper-10">
+                  The agency&#39;s mission is to provide clients with a selection of solar panel that meet high
+                  environmental standards, while also providing a comfortable and sustainable power supply.
+                </p>
+                <div class="frame-8">
+                  <img class="line" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/line-10.svg" />
+                  <div class="text-wrapper-12">OUR MISSION</div>
+                </div>
+              </div>
+            </div>
+            <img class="line-4" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/line-12.svg" />
+          </div>
+          <div class="frame-11" id="marketplace">
+            <p class="text-wrapper-13">Explore Eco-friendly Solar Panels Near You.</p>
+            <div class="frame-12">
+              <div class="text-wrapper-14">New to market</div>
+              <img class="line-5" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/line-11.svg" />
+            </div>
+            <div class="frame-13"><div class="text-wrapper-15">Nature Nearby</div></div>
+            <div class="frame-14">
+              <div class="overlap-group-2">
+                <div class="frame-15">
+                  <img class="line-6" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/line-8-3.svg" />
+                </div>
+                <div class="caret-right-wrapper">
+                  <img class="caret-right" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/caretright.svg" />
+                </div>
+                <div class="frame-16">
+                  <div class="text-wrapper-16">Gangabu, Kathmandu</div>
+                  <img class="heart-straight" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/heartstraight-1.svg" />
+                </div>
+              </div>
+              <div class="frame-17">
+                <div class="text-wrapper-17">Rs. 20,000</div>
+                <a href="product.html"><div class="for-rent-wrapper"><div class="for-rent">FOR RENT</div></div></a>
+              </div>
+              <div class="frame-18">
+                <div class="group-4">
+                  <div class="ellipse"></div>
+                  <div class="text-wrapper-18">1931 sqft</div>
+                  <div class="text-wrapper-19">Eco-friendly</div>
+                </div>
+                <div class="text-wrapper-20">1years ago</div>
+                <img class="clock" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/clock.svg" />
+              </div>
+            </div>
+            <div class="frame-19">
+              <div class="frame-17">
+                <div class="text-wrapper-17">Rs. 45,000</div>
+                <a href="product.html"><div class="for-rent-wrapper"><div class="for-rent">FOR RENT</div></div></a>
+              </div>
+              <div class="frame-18">
+                <div class="text-wrapper-20">1years ago</div>
+                <img class="clock" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/clock.svg" />
+                <div class="group-4">
+                  <div class="ellipse"></div>
+                  <div class="text-wrapper-18">1931 sqft</div>
+                  <div class="text-wrapper-19">Eco-friendly</div>
+                </div>
+              </div>
+              <div class="overlap-2">
+                <img class="image" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/image-15-1.png" />
+                <div class="frame-20">
+                  <img class="caret-right" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/caretright.svg" />
+                </div>
+                <div class="frame-21">
+                  <div class="text-wrapper-16">Chabahil, Kathmandu</div>
+                  <img class="heart-straight" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/heartstraight.svg" />
+                </div>
+              </div>
+            </div>
+            <div class="frame-22">
+              <div class="frame-17">
+                <div class="text-wrapper-17">Rs. 25,000</div>
+                <div class="text-wrapper-21">New</div>
+                <a href="product.html"><div class="for-rent-wrapper"><div class="for-rent">FOR RENT</div></div></a>
+              </div>
+              <div class="frame-18">
+                <div class="text-wrapper-20">1years ago</div>
+                <img class="clock" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/clock.svg" />
+                <div class="group-4">
+                  <div class="ellipse"></div>
+                  <div class="text-wrapper-18">1931 sqft</div>
+                  <div class="text-wrapper-19">Eco-friendly</div>
+                </div>
+              </div>
+              <div class="overlap-3">
+                <img class="image-2" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/image-9.png" />
+                <div class="frame-20">
+                  <img class="caret-right" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/caretright.svg" />
+                </div>
+              </div>
+              <div class="frame-23">
+                <div class="text-wrapper-22">Bhaisepati, Lalitpur</div>
+                <img class="heart-straight" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/heartstraight.svg" />
+              </div>
+            </div>
+            <div class="frame-24">
+              <div class="frame-17">
+                <div class="text-wrapper-17">Rs. 25,000</div>
+                <div class="text-wrapper-21">New</div>
+                <a href="product.html"><div class="for-rent-wrapper"><div class="for-rent">FOR RENT</div></div></a>
+              </div>
+              <div class="frame-18">
+                <div class="text-wrapper-20">1years ago</div>
+                <img class="clock" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/clock.svg" />
+                <div class="group-4">
+                  <div class="ellipse"></div>
+                  <div class="text-wrapper-18">1931 sqft</div>
+                  <div class="text-wrapper-19">Eco-friendly</div>
+                </div>
+              </div>
+              <div class="overlap-4">
+                <div class="frame-25">
+                  <img class="caret-right" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/caretright.svg" />
+                </div>
+              </div>
+              <div class="frame-23">
+                <div class="text-wrapper-22">Suryabinayak, Bhaktapur</div>
+                <img class="heart-straight" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/heartstraight-1.svg" />
+              </div>
+            </div>
+            <div class="frame-26">
+              <div class="frame-17">
+                <div class="text-wrapper-17">Rs. 19,500</div>
+                <div class="text-wrapper-23">New</div>
+                <a href="product.html"><div class="for-rent-wrapper"><div class="for-rent">FOR RENT</div></div></a>
+              </div>
+              <div class="frame-18">
+                <div class="text-wrapper-20">1years ago</div>
+                <img class="clock" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/clock.svg" />
+                <div class="group-4">
+                  <div class="ellipse"></div>
+                  <div class="text-wrapper-18">1931 sqft</div>
+                  <div class="text-wrapper-19">Eco-friendly</div>
+                </div>
+              </div>
+              <div class="overlap-2">
+                <img class="image" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/image-15-1.png" />
+                <div class="frame-20">
+                  <img class="caret-right" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/caretright.svg" />
+                </div>
+                <div class="frame-21">
+                  <div class="text-wrapper-22">Teku, Kathmandu</div>
+                  <img class="heart-straight" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/heartstraight-1.svg" />
+                </div>
+              </div>
+            </div>
+            <div class="frame-27">
+              <div class="frame-17">
+                <div class="text-wrapper-17">Rs. 19,500</div>
+                <div class="text-wrapper-23">New</div>
+                <a href="product.html"><div class="for-rent-wrapper"><div class="for-rent">FOR RENT</div></div></a>
+              </div>
+              <div class="frame-18">
+                <div class="text-wrapper-20">1years ago</div>
+                <img class="clock" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/clock.svg" />
+                <div class="group-4">
+                  <div class="ellipse"></div>
+                  <div class="text-wrapper-18">1931 sqft</div>
+                  <div class="text-wrapper-19">Eco-friendly</div>
+                </div>
+              </div>
+              <div class="overlap-2">
+                <img class="rectangle" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/rectangle-1-1.png" />
+                <div class="frame-28">
+                  <img class="line-7" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/line-8.svg" />
+                </div>
+                <div class="frame-20">
+                  <img class="caret-right" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/caretright.svg" />
+                </div>
+                <div class="frame-21">
+                  <div class="text-wrapper-22">Minbhawan, Kathmandu</div>
+                  <img class="heart-straight" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/heartstraight.svg" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="view-homes-section">
+          <div class="frame-30">
+            <div class="frame-31">
+              <div class="group-5">
+                <div class="text-wrapper-24">Low energy costs</div>
+                <p class="text-wrapper-25">
+                  One of the most significant benefits of owning an SolarQuest panel is lower energy costs. Our
+                  eco-friendly panels are designed to use less energy with our solar powered system, saving money on
+                  bills.
+                </p>
+              </div>
+            </div>
+            <div class="frame-32"></div>
+          </div>
+          <div class="frame-33">
+            <div class="frame-31">
+              <div class="group-5">
+                <div class="text-wrapper-24">Smaller carbon footprint</div>
+                <p class="text-wrapper-25">
+                  Our eco-friendly solar panel also have no carbon footprint. They constantly use renewable energy
+                  sources and produce no waste which means they have a next to nothing impact on the environment.
+                </p>
+              </div>
+            </div>
+            <div class="frame-34"></div>
+          </div>
+          <div class="frame-35">
+            <div class="frame-31">
+              <div class="group-5">
+                <div class="text-wrapper-24">Indoor</div>
+                <p class="text-wrapper-25">
+                  Our hybrid model strategy includes both natural and more energy output panels, while our airtight
+                  battery seals structure reduces risk of mold development, ensuring a healthy battery for long terms.
+                </p>
+              </div>
+            </div>
+            <div class="frame-36"></div>
+          </div>
+          <div class="frame-37">
+            <p class="text-wrapper-26">Benefits of owning an eco-friendly Solar Panel.</p>
+            <p class="text-wrapper-27">High-quality Solar Panel with no-carbon impact.</p>
+          </div>
+        </div>
+        <div class="CTA-screen">
+          <div class="frame-38">
+            <div class="group-6">
+              <p class="ready-to-find-your">Ready to find your eco-friendly <br />solar panels?</p>
+              <p class="text-wrapper-28">We have solar panels in 5+ cities across the country to choose from!</p>
+              <div class="frame-39">
+                <div class="text-wrapper-2">Browse homes</div>
+                <img class="arrow-right-2" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/arrowright.svg" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="frame-40">
+          <div class="frame-37">
+            <div class="text-wrapper-26">What our customers say?</div>
+            <p class="text-wrapper-27">Hear from our satisfied customers and clients.</p>
+          </div>
+          <div class="frame-41">
+            <div class="frame-42">
+              <img class="img-2" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/caretleft.svg" />
+            </div>
+            <div class="frame-42">
+              <img class="img-2" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/caretright.svg" />
+            </div>
+          </div>
+          <div class="frame-43">
+            <div class="frame-44">
+              <div class="ri-double-quotes-l-wrapper">
+                <img
+                  class="ri-double-quotes-l"
+                  src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/ri-double-quotes-l.svg"
+                />
+              </div>
+              <div class="frame-45">
+                <div class="frame-46">
+                  <div class="text-wrapper-29">Felix Jimoh</div>
+                  <div class="frame-47">
+                    <div class="text-wrapper-30">4.9</div>
+                    <img class="ratings-small" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/ratings-small.svg" />
+                  </div>
+                </div>
+              </div>
+              <p class="text-wrapper-31">
+                “I had a wonderful experience working with SolarQuest to find solar panels. They really took the time to
+                understand what was important to me and helped me find a best panels that was not only longterm but also
+                eco-friendly and energy-efficient.
+              </p>
+            </div>
+            <div class="frame-44">
+              <div class="ri-double-quotes-l-wrapper">
+                <img
+                  class="ri-double-quotes-l"
+                  src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/ri-double-quotes-l.svg"
+                />
+              </div>
+              <div class="frame-45">
+                <div class="frame-46">
+                  <div class="text-wrapper-29">David T.</div>
+                  <div class="frame-47">
+                    <div class="text-wrapper-30">4.5</div>
+                    <img class="ratings-small" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/ratings-small.svg" />
+                  </div>
+                </div>
+              </div>
+              <p class="text-wrapper-31">
+                “SolarQuest is an amazing renting and leasing agency that truly understands the importance of
+                sustainability and eco-friendliness. They helped me find a sustainable panels that was not only
+                environmentally conscious.”
+              </p>
+            </div>
+            <div class="frame-44">
+              <div class="ri-double-quotes-l-wrapper">
+                <img
+                  class="ri-double-quotes-l"
+                  src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/ri-double-quotes-l.svg"
+                />
+              </div>
+              <div class="frame-45">
+                <div class="frame-46">
+                  <div class="text-wrapper-29">Susan Lanre</div>
+                  <div class="frame-47">
+                    <div class="text-wrapper-30">4.5</div>
+                    <img class="ratings-small" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/ratings-small.svg" />
+                  </div>
+                </div>
+              </div>
+              <p class="text-wrapper-31">
+                “I recently sold my home with SolarQuest, and I couldn&#39;t be happier with the experience. The team
+                was knowledgeable, professional, and really took the time to understand what was important to me.”
+              </p>
+            </div>
+            <div class="frame-44">
+              <div class="ri-double-quotes-l-wrapper">
+                <img
+                  class="ri-double-quotes-l-2"
+                  src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/ri-double-quotes-l.svg"
+                />
+              </div>
+              <div class="frame-45">
+                <div class="frame-46">
+                  <div class="text-wrapper-29">David T.</div>
+                  <div class="frame-47">
+                    <div class="text-wrapper-30">4.5</div>
+                    <img class="ratings-small-2" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/ratings-small.svg" />
+                  </div>
+                </div>
+              </div>
+              <p class="text-wrapper-31">
+                “I had an amazing experience working with EcoHaven Realty to find my dream home. Their commitment to
+                eco-friendliness and sustainability really sets them apart from other real estate agencies.
+              </p>
+            </div>
+            <div class="frame-44">
+              <div class="ri-double-quotes-l-wrapper">
+                <img
+                  class="ri-double-quotes-l-3"
+                  src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/ri-double-quotes-l.svg"
+                />
+              </div>
+              <div class="frame-45">
+                <div class="frame-46">
+                  <div class="text-wrapper-29">Tobi Adeyemi</div>
+                  <div class="frame-47">
+                    <div class="text-wrapper-30">4.3</div>
+                    <img class="ratings-small-3" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/ratings-small.svg" />
+                  </div>
+                </div>
+              </div>
+              <p class="text-wrapper-31">
+                “I had a great experience working with EcoHaven Realty! Their commitment to sustainability and
+                eco-friendly practices was evident in every aspect of the buying process, and I felt good about my
+                purchase.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="frequently-asked">
+          <p class="text-wrapper-32">Common questions asked about our eco-friendly solar panels.</p>
+          <p class="text-wrapper-34">
+            Here are some important questions that are frequently asked and the answers to the questions.
+          </p>
+          <div class="frame-49">
+            <p class="text-wrapper-35">What makes SolarQuest different from other renting agencies?</p>
+            <img class="caret-down-2" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/caretdown.svg" />
+            <p class="text-wrapper-36">
+              At SolarQuest, we are committed to promoting sustainability in the industry. We prioritize eco-friendly
+              practices, such as green building techniques and energy-efficient systems, in all of our transactions. We
+              believe that promoting environmental responsibility is not only the right thing to do, but it also
+              benefits our clients by providing long-term cost savings and a healthier living environment.
+            </p>
+          </div>
+          <div class="frame-50">
+            <p class="text-wrapper-35">Do you only work with eco-friendly solar panels?</p>
+            <img class="caret-down-2" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/caretdown.svg" />
+            <p class="text-wrapper-36">
+              While we specialize in promoting and selling eco-friendly solar panels, we work with all types of panels.
+              Our focus is on promoting sustainable practices and educating our clients on how they can make their
+              energy consumption more eco-friendly.
+            </p>
+          </div>
+          <div class="frame-51">
+            <p class="text-wrapper-35">Can you help me find an eco-friendly solar panels?</p>
+            <img class="caret-down-2" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/caretdown.svg" />
+            <p class="text-wrapper-36">
+              Absolutely! We have a database of eco-friendly solar panels and can work with you to find a panels that
+              aligns with your sustainability goals. Additionally, we can provide guidance on how to make any energy
+              consumption more eco-friendly.
+            </p>
+          </div>
+          <div class="frame-52">
+            <p class="text-wrapper-35">What is your process for ensuring a energy i am using is eco-friendly?</p>
+            <img class="caret-down-2" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/caretdown.svg" />
+            <p class="text-wrapper-36">
+              We work with contractors who specialise in eco-friendly practices for renewable energy. We also conduct
+              assessments of energy and consumption usage, as well as its overall sustainability features, to ensure
+              that it aligns with our eco-friendly standards.
+            </p>
+          </div>
+          <div class="frame-53">
+            <p class="text-wrapper-35">Are eco-friendly solar panels more expensive?</p>
+            <img class="caret-down-2" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/caretdown.svg" />
+            <p class="text-wrapper-36">
+              Not necessarily. While some eco-friendly features may require an initial investment, such as solar panels
+              or energy-efficient systems, they can ultimately lead to long-term cost savings on utility bills.
+              Additionally, there are often government incentives and tax breaks available for eco-friendly panels as
+              well.
+            </p>
+          </div>
+          <div class="frame-54">
+            <img class="line" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/line-10.svg" />
+            <div class="text-wrapper-12">FREQUENTLY ASKED QUESTIONS</div>
+          </div>
+        </div>
+        <div class="schedule-a" id="contact">
+          <div class="frame-55">
+            <div class="frame-56">
+              <p class="form-label"><span class="span">Full name</span><span class="text-wrapper-37">*</span></p>
+              <div class="form-control-email" style="display: flex; align-items: center;">
+                <input type="email" placeholder="Full Name" class="text-wrapper-5" style="border: none; background: none; outline: none; color: black;">
+              </div>
+              
+            </div>
+            <div class="frame-57">
+              <p class="form-label"><span class="span">Email</span> <span class="text-wrapper-37">*</span></p>
+              <div class="form-control-email" style="display: flex; align-items: center;">
+                <input type="text" placeholder="Email Address" class="text-wrapper-5" style="border: none; background: none; outline: none; color: black;">
+              </div>
+            </div>
+            <div class="frame-58">
+              <p class="form-label">
+                <span class="span">What is your enquiry about?</span> <span class="text-wrapper-37">*</span>
+              </p>
+              <div class="form-control-email" style="display: flex; align-items: center;">
+                <input type="text" placeholder="Write Enquiry" class="text-wrapper-5" style="border: none; background: none; outline: none; color: black;">
+              </div>
+            </div>
+            <div class="frame-59">
+              <p class="form-label">
+                <span class="span">Additional information</span> <span class="text-wrapper-37">*</span>
+              </p>
+              <div class="form-control-email" style="display: flex; align-items: center; height: 150px;">
+                <input type="text" placeholder="Message" class="text-wrapper-5" style="border: none; background: none; outline: none; height: 120px; color: black;">
+              </div>
+            </div>
+            <div class="frame-60">
+              <p class="form-label"><span class="span">Phone number</span> <span class="text-wrapper-37">*</span></p>
+              <div class="form-control-email" style="display: flex; align-items: center;">
+                <input type="phonenumber" placeholder="Phone Number" class="text-wrapper-5" style="border: none; background: none; outline: none; color: black;">
+              </div>
+            </div>
+            <a href="index.html"><div class="frame-61"><div class="text-wrapper-11">Send Message</div></div></a>
+          </div>
+          <p class="text-wrapper-41">Get in touch to schedule a appointment from our agents.</p>
+          <p class="text-wrapper-42">
+            Kindly fill this form with your details about your inquiries and we would respond your inquiry shortly.
+          </p>
+          <img class="line-8" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/line-13.svg" />
+          <div class="frame-62">
+            <div class="text-wrapper-43">Send an email</div>
+            <div class="text-wrapper-44">contact@solarquest.com</div>
+            <img class="img-3" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/paperplanetilt.svg" />
+          </div>
+          <div class="frame-63">
+            <div class="text-wrapper-43">Give us a call</div>
+            <div class="text-wrapper-44">+977-905 121 8127</div>
+            <img class="img-3" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/phone.svg" />
+          </div>
+          <div class="frame-64">
+            <div class="text-wrapper-43">Office address</div>
+            <div class="text-wrapper-44">IIMS College, Dhobidhara, Kathmandu</div>
+            <img class="img-3" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/mappin.svg" />
+          </div>
+          <div class="frame-65">
+            <div class="text-wrapper-43">Working hours</div>
+            <p class="text-wrapper-44">Mon - Sat: 10am - 4pm</p>
+            <img class="img-3" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/clock-3.svg" />
+          </div>
+        </div>
+        <footer class="footer">
+          <div class="frame-66">
+            <div class="group-7">
+              <div class="text-wrapper-45">Navigation</div>
+              <a href="greenloan.html"><div class="text-wrapper-46">Green Loan</div></a>
+              <a href="#homepage"><div class="text-wrapper-47">Home</div></a>
+              <a href="#contact"><div class="text-wrapper-48">Contact Us</div></a>
+              <a href="carbontracker.html"><div class="text-wrapper-49">Carbon Calculator</div></a>
+              <a href="#marketplace"><div class="text-wrapper-50">Marketplace</div></a>
+            </div>
+          </div>
+          <div class="frame-67">
+            <div class="group-8">
+              <div class="text-wrapper-45">Company</div>
+              <a href="community.html"><div class="text-wrapper-46">Community Forum</div></a>
+              <a href="#our-mission"><div class="text-wrapper-47">Our mission and vision</div></a>
+            </div>
+          </div>
+          <div class="frame-68">
+            <div class="group-9">
+              <div class="text-wrapper-45">Support</div>
+              <a href="signup.html"><div class="text-wrapper-46">Sign Up</div></a>
+              <a href="login.html"><div class="text-wrapper-47">Login</div></a>
+            </div>
+          </div>
+          <div class="frame-69">
+            <div class="frame-70">
+              <div class="text-wrapper-51">Copyright</div>
+              <img
+                class="ic-outline-copyright"
+                src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/ic-outline-copyright.svg"
+              />
+              <div class="text-wrapper-51">2025. All rights reserved</div>
+            </div>
+          </div>
+          <div class="frame-71">
+            <a href="#contact"><div class="frame-72"><div class="text-wrapper-52">Contact Us</div></div></a>
+            <div class="frame-73">
+              <a href="https://www.facebook.com/login"><img class="img-4" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/ic-sharp-facebook.svg" /></a>
+            </div>
+            <div class="frame-74">
+              <a href="https://www.linkedin.com/login"><img class="img-4" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/mdi-linkedin.svg" /></a>
+            </div>
+            <div class="frame-75">
+              <a href="https://x.com/i/flow/login"><img class="img-4" src="https://c.animaapp.com/m8mzvzr4F8hWBJ/img/mdi-twitter.svg" /></a>
+            </div>
+            <div class="div-2">
+              <div class="div-2"><div class="element-ffdba-aab-b"></div></div>
+              <a href="index.html"><div class="text-wrapper-53">SolarQuest</div></a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
